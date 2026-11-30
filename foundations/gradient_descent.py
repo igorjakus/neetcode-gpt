@@ -1,12 +1,14 @@
 class Solution:
     def get_minimizer(self, iterations: int, learning_rate: float, init: int) -> float:
-        def f(x):
-            return x**2
-
-        def f_prim(x):
-            return 2*x
-
+        # Objective function: f(x) = x^2
+        # Derivative:         f'(x) = 2x
+        # Update rule:        x = x - learning_rate * f'(x)
+        # Round final answer to 5 decimal places
         x = init
-        for _ in range(iterations):
-            x -= f_prim(x) * learning_rate
+
+        for __ in range(iterations):
+            # loss = x*x
+            dx = 2*x
+            x = x - learning_rate * dx
+        
         return round(x, 5)
